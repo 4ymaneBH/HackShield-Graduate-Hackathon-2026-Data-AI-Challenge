@@ -42,6 +42,13 @@ def test_snapshot_replay_uses_no_source_files(tmp_path, monkeypatch):
     assert "EUR 1550" in render_letter(expected)
 
 
+def test_low_risk_uses_the_compared_facts_and_excludes_the_missing_evidence_clause():
+    decision = arbitrate(snapshot())
+    assertion = next(a for a in decision["assertions"] if a["kind"] == "fraud_risk")
+    assert {"ev-incident-date", "ev-quote-date", "ev-quote-amount-eur"} <= set(assertion["citations"])
+    assert {"ev-clause-c-03", "C-03"}.isdisjoint(assertion["citations"])
+
+
 @pytest.mark.parametrize("corruption", ["invented", "irrelevant", "missing", "wrong_payout", "unbacked_letter"])
 def test_independent_validation_rejects_altered_decision(corruption):
     store = snapshot()
