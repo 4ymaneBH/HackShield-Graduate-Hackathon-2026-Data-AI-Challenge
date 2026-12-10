@@ -64,3 +64,10 @@ On two observations from a separate 2017 crash test, the frozen photo method mat
 ## Submission
 
 The official submission branch is `BRANCH_TH3CHNOGEEKS` in the team's fork. The public report contains the architecture, measured results, evidence examples and limitations. A separate organizer edition includes the team roster and contact details. The PDF generator in `tools/build_report.py` uses ReportLab, an optional report-building dependency. [Technical report](results/VeriClaim-technical-report.pdf) · [Brief](BRIEF.md) · [Evaluator guide](EVALUATOR_GUIDE.md) · [Deliverables](SUBMISSION.md)
+
+To rebuild the public PDF from the archived results, run these commands in the project environment. The fonts and photographs are bundled in the fork.
+
+```powershell
+python -m pip install reportlab==5.1.3
+python tools/build_report.py --output results/VeriClaim-technical-report.pdf
+```
