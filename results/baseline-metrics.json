@@ -1,0 +1,1206 @@
+{
+  "engine_sha256": "58add605b88ec7dbbb3ecf6a19960e002b22d421db96c13010156a1ff3dacc48",
+  "public": {
+    "cases": 4,
+    "issued": 4,
+    "pipeline_exceptions": 0,
+    "coverage_accuracy": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "route_accuracy": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "risk_accuracy": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "decision_route_amount_correct": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "route_precision": {
+      "automatic": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "human_review": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "fraud_review": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      }
+    },
+    "automatic_handling": {
+      "count": 2,
+      "denominator": 4,
+      "rate": 0.5
+    },
+    "wrong_automatic_outcomes": {
+      "count": 0,
+      "denominator": 2,
+      "rate": 0.0
+    },
+    "review_rate": {
+      "count": 2,
+      "denominator": 4,
+      "rate": 0.5
+    },
+    "ambiguous_reaching_review": {
+      "count": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "route_matrix_expected_rows_predicted_columns": {
+      "automatic": {
+        "automatic": 2,
+        "human_review": 0,
+        "fraud_review": 0,
+        "pipeline_error": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 1,
+        "fraud_review": 0,
+        "pipeline_error": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 1,
+        "pipeline_error": 0
+      }
+    },
+    "fraud_referral": {
+      "precision": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "recall": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "f1": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "false_positives": [],
+      "missed_referrals": []
+    },
+    "fraud_thresholds": [
+      0.7
+    ],
+    "scores_by_known_predicted_risk": {
+      "low": [
+        0,
+        0
+      ],
+      "high": [
+        1.0
+      ]
+    },
+    "unknown_scores_excluded": 1,
+    "issued_with_absent_or_unresolved_citation": {
+      "count": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "unique_citations_per_decision_resolved": {
+      "count": 53,
+      "denominator": 53,
+      "rate": 1.0
+    },
+    "schema_failures": {
+      "count": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "schema_issues": {},
+    "citation_invalid_events": 0,
+    "regenerated_events": 0,
+    "stage_claim_failures_over_exposures": {
+      "arbitration": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "assessment": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "extraction": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "image": {
+        "count": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "intake": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "repair_document": {
+        "count": 1,
+        "denominator": 4,
+        "rate": 0.25
+      }
+    },
+    "latency": {
+      "n": 4,
+      "mean_ms": 7.043,
+      "p95_nearest_rank_ms": 12.283
+    },
+    "cases_detail": [
+      {
+        "id": "CLM-SYN-001",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 1550,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 1550,
+        "required_clauses_present": true
+      },
+      {
+        "id": "CLM-SYN-002",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null,
+          "required_clauses": [
+            "C-03"
+          ]
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null,
+        "required_clauses_present": true,
+        "degraded_input": {
+          "events": [
+            {
+              "stage": "repair_document",
+              "state": "extraction_failed",
+              "reason": "Obtain the missing repair estimate."
+            }
+          ],
+          "retained_observation_keys": [
+            "coverage",
+            "declared_amount_eur",
+            "deductible_eur",
+            "description",
+            "effective_from",
+            "effective_to",
+            "incident_date",
+            "incident_type"
+          ],
+          "requested_action": "Request a legible, dated, itemized repair estimate with the repair location and total. Resolve these fields: quote amount eur, quote date, repair zone."
+        }
+      },
+      {
+        "id": "CLM-SYN-003",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "risk": "high",
+          "eligible_eur": null,
+          "required_clauses": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "risk": "high",
+        "eligible_eur": null,
+        "required_clauses_present": true
+      },
+      {
+        "id": "CLM-SYN-004",
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": null,
+          "required_clauses": [
+            "C-02"
+          ]
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": null,
+        "required_clauses_present": true
+      }
+    ]
+  },
+  "reserved": {
+    "cases": 16,
+    "issued": 16,
+    "pipeline_exceptions": 0,
+    "coverage_accuracy": {
+      "count": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "route_accuracy": {
+      "count": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "risk_accuracy": {
+      "count": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "decision_route_amount_correct": {
+      "count": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "route_precision": {
+      "automatic": {
+        "count": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "human_review": {
+        "count": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "fraud_review": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      }
+    },
+    "automatic_handling": {
+      "count": 8,
+      "denominator": 16,
+      "rate": 0.5
+    },
+    "wrong_automatic_outcomes": {
+      "count": 0,
+      "denominator": 8,
+      "rate": 0.0
+    },
+    "review_rate": {
+      "count": 8,
+      "denominator": 16,
+      "rate": 0.5
+    },
+    "ambiguous_reaching_review": {
+      "count": 8,
+      "denominator": 8,
+      "rate": 1.0
+    },
+    "route_matrix_expected_rows_predicted_columns": {
+      "automatic": {
+        "automatic": 8,
+        "human_review": 0,
+        "fraud_review": 0,
+        "pipeline_error": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 6,
+        "fraud_review": 0,
+        "pipeline_error": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 2,
+        "pipeline_error": 0
+      }
+    },
+    "fraud_referral": {
+      "precision": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "recall": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "f1": {
+        "count": 4,
+        "denominator": 4,
+        "rate": 1.0
+      },
+      "false_positives": [],
+      "missed_referrals": []
+    },
+    "fraud_thresholds": [
+      0.7
+    ],
+    "scores_by_known_predicted_risk": {
+      "low": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "high": [
+        1.0,
+        1.0
+      ]
+    },
+    "unknown_scores_excluded": 6,
+    "issued_with_absent_or_unresolved_citation": {
+      "count": 0,
+      "denominator": 16,
+      "rate": 0.0
+    },
+    "unique_citations_per_decision_resolved": {
+      "count": 220,
+      "denominator": 220,
+      "rate": 1.0
+    },
+    "schema_failures": {
+      "count": 0,
+      "denominator": 16,
+      "rate": 0.0
+    },
+    "schema_issues": {},
+    "citation_invalid_events": 0,
+    "regenerated_events": 0,
+    "stage_claim_failures_over_exposures": {
+      "arbitration": {
+        "count": 0,
+        "denominator": 16,
+        "rate": 0.0
+      },
+      "assessment": {
+        "count": 0,
+        "denominator": 16,
+        "rate": 0.0
+      },
+      "extraction": {
+        "count": 0,
+        "denominator": 16,
+        "rate": 0.0
+      },
+      "intake": {
+        "count": 0,
+        "denominator": 16,
+        "rate": 0.0
+      },
+      "repair_document": {
+        "count": 4,
+        "denominator": 16,
+        "rate": 0.25
+      }
+    },
+    "latency": {
+      "n": 16,
+      "mean_ms": 21.646,
+      "p95_nearest_rank_ms": 47.334
+    },
+    "cases_detail": [
+      {
+        "id": "VC-H-10",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 824.15
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 824.15
+      },
+      {
+        "id": "VC-H-11",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 2881.5
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 2881.5
+      },
+      {
+        "id": "VC-H-20",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 0
+      },
+      {
+        "id": "VC-H-21",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 0
+      },
+      {
+        "id": "VC-H-30",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null,
+        "degraded_input": {
+          "events": [
+            {
+              "stage": "repair_document",
+              "state": "extraction_failed",
+              "reason": "Obtain the missing repair estimate."
+            }
+          ],
+          "retained_observation_keys": [
+            "coverage",
+            "declared_amount_eur",
+            "deductible_eur",
+            "description",
+            "effective_from",
+            "effective_to",
+            "incident_date",
+            "incident_type"
+          ],
+          "requested_action": "Request a legible, dated, itemized repair estimate with the repair location and total. Resolve these fields: quote amount eur, quote date, repair zone."
+        }
+      },
+      {
+        "id": "VC-H-31",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null,
+        "degraded_input": {
+          "events": [
+            {
+              "stage": "repair_document",
+              "state": "low_quality",
+              "reason": "Obtain a readable repair estimate for estimate-VC-H-31.txt (FileNotFoundError)."
+            }
+          ],
+          "retained_observation_keys": [
+            "coverage",
+            "declared_amount_eur",
+            "deductible_eur",
+            "description",
+            "effective_from",
+            "effective_to",
+            "incident_date",
+            "incident_type"
+          ],
+          "requested_action": "Request a legible, dated, itemized repair estimate with the repair location and total. Resolve these fields: quote amount eur, quote date, repair zone."
+        }
+      },
+      {
+        "id": "VC-H-40",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null,
+        "degraded_input": {
+          "events": [
+            {
+              "stage": "repair_document",
+              "state": "extraction_failed",
+              "reason": "Verify quote_amount_eur on repair estimate estimate-VC-H-40.txt (missing or conflicting entries)."
+            }
+          ],
+          "retained_observation_keys": [
+            "coverage",
+            "declared_amount_eur",
+            "deductible_eur",
+            "description",
+            "effective_from",
+            "effective_to",
+            "incident_date",
+            "incident_type",
+            "quote_date",
+            "repair_zone"
+          ],
+          "requested_action": "Request a legible, dated, itemized repair estimate with the repair location and total. Resolve these fields: quote amount eur."
+        }
+      },
+      {
+        "id": "VC-H-41",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null,
+        "degraded_input": {
+          "events": [
+            {
+              "stage": "repair_document",
+              "state": "low_quality",
+              "reason": "Obtain a readable repair estimate for estimate-VC-H-41.txt (UnicodeDecodeError)."
+            }
+          ],
+          "retained_observation_keys": [
+            "coverage",
+            "declared_amount_eur",
+            "deductible_eur",
+            "description",
+            "effective_from",
+            "effective_to",
+            "incident_date",
+            "incident_type"
+          ],
+          "requested_action": "Request a legible, dated, itemized repair estimate with the repair location and total. Resolve these fields: quote amount eur, quote date, repair zone."
+        }
+      },
+      {
+        "id": "VC-H-50",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "risk": "high",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "risk": "high",
+        "eligible_eur": null
+      },
+      {
+        "id": "VC-H-51",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "risk": "high",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "risk": "high",
+        "eligible_eur": null
+      },
+      {
+        "id": "VC-H-60",
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": null
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": null
+      },
+      {
+        "id": "VC-H-61",
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": null
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": null
+      },
+      {
+        "id": "VC-H-70",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null
+      },
+      {
+        "id": "VC-H-71",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null
+      },
+      {
+        "id": "VC-H-80",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 1505
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 1505
+      },
+      {
+        "id": "VC-H-81",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 2145
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 2145
+      }
+    ],
+    "extraction": {
+      "exact": {
+        "count": 166,
+        "denominator": 166,
+        "rate": 1.0
+      },
+      "by_field": {
+        "incident_date": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "incident_type": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "description": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "declared_amount_eur": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "deductible_eur": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "coverage": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "effective_from": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "effective_to": {
+          "count": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "quote_date": {
+          "count": 13,
+          "denominator": 13,
+          "rate": 1.0
+        },
+        "repair_zone": {
+          "count": 13,
+          "denominator": 13,
+          "rate": 1.0
+        },
+        "quote_amount_eur": {
+          "count": 12,
+          "denominator": 12,
+          "rate": 1.0
+        }
+      },
+      "mismatches": [],
+      "unexpected_document_fields": []
+    }
+  },
+  "source_audit": {
+    "seed": 2026,
+    "case": "VC-H-21",
+    "status": "reviewed",
+    "assertions": [
+      {
+        "kind": "incident_type",
+        "value": "collision",
+        "text": "incident type: collision",
+        "citations": [
+          "ev-form-incident-type"
+        ]
+      },
+      {
+        "kind": "incident_date",
+        "value": "2026-09-03",
+        "text": "incident date: 2026-09-03",
+        "citations": [
+          "ev-form-incident-date"
+        ]
+      },
+      {
+        "kind": "description",
+        "value": "Collision with a pillar.",
+        "text": "description: Collision with a pillar.",
+        "citations": [
+          "ev-form-description"
+        ]
+      },
+      {
+        "kind": "declared_amount_eur",
+        "value": 285,
+        "text": "declared amount eur: 285",
+        "citations": [
+          "ev-form-declared-amount-eur"
+        ]
+      },
+      {
+        "kind": "quote_amount_eur",
+        "value": 285,
+        "text": "quote amount eur: 285",
+        "citations": [
+          "ev-document-1-quote-amount-eur"
+        ]
+      },
+      {
+        "kind": "quote_date",
+        "value": "2026-09-04",
+        "text": "quote date: 2026-09-04",
+        "citations": [
+          "ev-document-1-quote-date"
+        ]
+      },
+      {
+        "kind": "repair_zone",
+        "value": "aile avant gauche",
+        "text": "repair zone: aile avant gauche",
+        "citations": [
+          "ev-document-1-repair-zone"
+        ]
+      },
+      {
+        "kind": "coverage",
+        "value": [
+          "collision_damage"
+        ],
+        "text": "coverage: ['collision_damage']",
+        "citations": [
+          "ev-policy-coverage"
+        ]
+      },
+      {
+        "kind": "effective_from",
+        "value": "2026-01-01",
+        "text": "effective from: 2026-01-01",
+        "citations": [
+          "ev-policy-effective-from"
+        ]
+      },
+      {
+        "kind": "effective_to",
+        "value": "2026-12-31",
+        "text": "effective to: 2026-12-31",
+        "citations": [
+          "ev-policy-effective-to"
+        ]
+      },
+      {
+        "kind": "deductible_eur",
+        "value": 720,
+        "text": "deductible eur: 720",
+        "citations": [
+          "ev-policy-deductible-eur"
+        ]
+      },
+      {
+        "kind": "coverage_decision",
+        "value": "covered",
+        "text": "Collision damage is covered under C-01. The incident is within the policy dates and the repair evidence is consistent with the declaration.",
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-description",
+          "ev-policy-coverage",
+          "ev-form-incident-date",
+          "ev-policy-effective-from",
+          "ev-policy-effective-to",
+          "ev-document-1-repair-zone",
+          "ev-document-1-quote-date",
+          "ev-clause-c-01",
+          "C-01"
+        ]
+      },
+      {
+        "kind": "route",
+        "value": "automatic",
+        "text": "Send the settlement calculation to the claimant.",
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-description",
+          "ev-policy-coverage",
+          "ev-form-incident-date",
+          "ev-policy-effective-from",
+          "ev-policy-effective-to",
+          "ev-document-1-repair-zone",
+          "ev-document-1-quote-date",
+          "ev-clause-c-01",
+          "C-01"
+        ]
+      },
+      {
+        "kind": "fraud_risk",
+        "value": {
+          "status": "low",
+          "score": 0
+        },
+        "text": "No scored material contradiction warrants a fraud referral.",
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-description",
+          "ev-form-incident-date",
+          "ev-document-1-quote-date",
+          "ev-form-declared-amount-eur",
+          "ev-document-1-quote-amount-eur",
+          "ev-document-1-repair-zone",
+          "ev-clause-c-03",
+          "C-03"
+        ]
+      },
+      {
+        "kind": "eligible_amount_eur",
+        "value": 0,
+        "text": "The EUR 285 quote less the EUR 720 policy deductible gives an eligible payment of EUR 0 after applying the zero payment floor.",
+        "citations": [
+          "ev-document-1-quote-amount-eur",
+          "ev-policy-deductible-eur",
+          "ev-clause-c-05",
+          "C-05"
+        ]
+      }
+    ],
+    "sources": {
+      "ev-form-incident-type": {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "source_ref": "claims.json#/3/incident/type",
+        "claim": "incident type: collision",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision"
+        }
+      },
+      "ev-form-incident-date": {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "claims.json#/3/incident/date",
+        "claim": "incident date: 2026-09-03",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-09-03"
+        }
+      },
+      "ev-form-description": {
+        "evidence_id": "ev-form-description",
+        "source_type": "form",
+        "source_ref": "claims.json#/3/incident/description",
+        "claim": "description: Collision with a pillar.",
+        "confidence": 1.0,
+        "attributes": {
+          "description": "Collision with a pillar."
+        }
+      },
+      "ev-form-declared-amount-eur": {
+        "evidence_id": "ev-form-declared-amount-eur",
+        "source_type": "form",
+        "source_ref": "claims.json#/3/estimated_amount_eur",
+        "claim": "declared amount eur: 285",
+        "confidence": 1.0,
+        "attributes": {
+          "declared_amount_eur": 285
+        }
+      },
+      "ev-document-1-quote-amount-eur": {
+        "evidence_id": "ev-document-1-quote-amount-eur",
+        "source_type": "pdf",
+        "source_ref": "estimate-VC-H-21.txt#line=4",
+        "claim": "quote amount eur: 285",
+        "confidence": 0.99,
+        "attributes": {
+          "quote_amount_eur": 285
+        }
+      },
+      "ev-document-1-quote-date": {
+        "evidence_id": "ev-document-1-quote-date",
+        "source_type": "pdf",
+        "source_ref": "estimate-VC-H-21.txt#line=3",
+        "claim": "quote date: 2026-09-04",
+        "confidence": 0.99,
+        "attributes": {
+          "quote_date": "2026-09-04"
+        }
+      },
+      "ev-document-1-repair-zone": {
+        "evidence_id": "ev-document-1-repair-zone",
+        "source_type": "pdf",
+        "source_ref": "estimate-VC-H-21.txt#line=2",
+        "claim": "repair zone: aile avant gauche",
+        "confidence": 0.99,
+        "attributes": {
+          "repair_zone": "aile avant gauche"
+        }
+      },
+      "ev-policy-coverage": {
+        "evidence_id": "ev-policy-coverage",
+        "source_type": "contract",
+        "source_ref": "policies.json#/3/coverage",
+        "claim": "coverage: ['collision_damage']",
+        "confidence": 1.0,
+        "attributes": {
+          "coverage": [
+            "collision_damage"
+          ]
+        }
+      },
+      "ev-policy-effective-from": {
+        "evidence_id": "ev-policy-effective-from",
+        "source_type": "contract",
+        "source_ref": "policies.json#/3/effective_from",
+        "claim": "effective from: 2026-01-01",
+        "confidence": 1.0,
+        "attributes": {
+          "effective_from": "2026-01-01"
+        }
+      },
+      "ev-policy-effective-to": {
+        "evidence_id": "ev-policy-effective-to",
+        "source_type": "contract",
+        "source_ref": "policies.json#/3/effective_to",
+        "claim": "effective to: 2026-12-31",
+        "confidence": 1.0,
+        "attributes": {
+          "effective_to": "2026-12-31"
+        }
+      },
+      "ev-policy-deductible-eur": {
+        "evidence_id": "ev-policy-deductible-eur",
+        "source_type": "contract",
+        "source_ref": "policies.json#/3/deductible_eur",
+        "claim": "deductible eur: 720",
+        "confidence": 1.0,
+        "attributes": {
+          "deductible_eur": 720
+        }
+      },
+      "ev-clause-c-01": {
+        "evidence_id": "ev-clause-c-01",
+        "source_type": "contract",
+        "source_ref": "contracts/auto-policy-synthetic.md#C-01",
+        "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "heading": "Collision damage",
+          "passage": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+        }
+      },
+      "C-01": {
+        "evidence_id": "ev-clause-c-01",
+        "source_type": "contract",
+        "source_ref": "contracts/auto-policy-synthetic.md#C-01",
+        "claim": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "heading": "Collision damage",
+          "passage": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+        }
+      },
+      "ev-clause-c-03": {
+        "evidence_id": "ev-clause-c-03",
+        "source_type": "contract",
+        "source_ref": "contracts/auto-policy-synthetic.md#C-03",
+        "claim": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "heading": "Evidence requirement",
+          "passage": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+        }
+      },
+      "C-03": {
+        "evidence_id": "ev-clause-c-03",
+        "source_type": "contract",
+        "source_ref": "contracts/auto-policy-synthetic.md#C-03",
+        "claim": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "heading": "Evidence requirement",
+          "passage": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+        }
+      },
+      "ev-clause-c-05": {
+        "evidence_id": "ev-clause-c-05",
+        "source_type": "contract",
+        "source_ref": "contracts/auto-policy-synthetic.md#C-05",
+        "claim": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "heading": "Deductible",
+          "passage": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+        }
+      },
+      "C-05": {
+        "evidence_id": "ev-clause-c-05",
+        "source_type": "contract",
+        "source_ref": "contracts/auto-policy-synthetic.md#C-05",
+        "claim": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "heading": "Deductible",
+          "passage": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+        }
+      }
+    },
+    "raw_excerpts": {
+      "claims.json#/3/incident/type": "collision",
+      "claims.json#/3/incident/date": "2026-09-03",
+      "claims.json#/3/incident/description": "Collision with a pillar.",
+      "claims.json#/3/estimated_amount_eur": 285,
+      "estimate-VC-H-21.txt#line=4": "Montant total TTC: 285.00 EUR",
+      "estimate-VC-H-21.txt#line=3": "Date du devis: 2026-09-04",
+      "estimate-VC-H-21.txt#line=2": "Zone: aile avant gauche",
+      "policies.json#/3/coverage": [
+        "collision_damage"
+      ],
+      "policies.json#/3/effective_from": "2026-01-01",
+      "policies.json#/3/effective_to": "2026-12-31",
+      "policies.json#/3/deductible_eur": 720,
+      "contracts/auto-policy-synthetic.md#C-01": "## Clause C-01 - Collision damage\n\nCollision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "contracts/auto-policy-synthetic.md#C-03": "## Clause C-03 - Evidence requirement\n\nThe claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "contracts/auto-policy-synthetic.md#C-05": "## Clause C-05 - Deductible\n\nWhen a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+    },
+    "sha256": "386286116c0bd5fbef3d4433c917a87d48a6e5dd7de37c37daa8b8d83e0051ac",
+    "review": {
+      "sha256": "386286116c0bd5fbef3d4433c917a87d48a6e5dd7de37c37daa8b8d83e0051ac",
+      "reviewer": "Evaluation author (AI-assisted source inspection). No independent human adjuster.",
+      "criterion": "A citation counts as supported if the original field, line or clause contributes evidence to this particular assertion. A cited fact need not prove the entire decision by itself. Count each reference each time an assertion uses it; a clause ID and its observation ID are two references to the same passage.",
+      "assertions_inspected": 15,
+      "distinct_source_locations_inspected": 14,
+      "citation_uses_supported": {
+        "count": 42,
+        "denominator": 44,
+        "rate": 0.954545
+      },
+      "findings": [
+        {
+          "assertions": "Eleven raw fields",
+          "supported": 11,
+          "audited": 11,
+          "basis": "The original JSON field values and all three dated estimate lines match the typed assertions."
+        },
+        {
+          "assertions": "coverage_decision and route",
+          "supported": 20,
+          "audited": 20,
+          "basis": "The declaration describes a collision. The policy includes collision damage and covers the stated incident date. The estimate is dated afterward and describes a compatible panel repair. C-01 supplies the coverage condition. These references support compatibility and rule application; they cannot establish that this damage was truly caused by the incident."
+        },
+        {
+          "assertions": "fraud_risk",
+          "supported": 7,
+          "audited": 9,
+          "basis": "The dates, amounts, locations, incident type and narrative provide inputs for the contradiction checks. The two citations ev-clause-c-03 and C-03 point to the same evidence-requirement passage. This passage does not support a negative contradiction or low-risk finding."
+        },
+        {
+          "assertions": "eligible_amount_eur",
+          "supported": 4,
+          "audited": 4,
+          "basis": "The EUR 285 quote, EUR 720 policy deductible and both references to C-05 support the subtraction. The zero floor is an implementation convention, which the clause does not expressly specify."
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.2",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "cost_per_claim": {
+    "marginal_external_api_usd": 0,
+    "basis": "Local file readers and deterministic rules. No metered requests. Compute, storage and operator time excluded."
+  }
+}

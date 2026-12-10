@@ -1,0 +1,264 @@
+{
+  "engine_sha256": "58add605b88ec7dbbb3ecf6a19960e002b22d421db96c13010156a1ff3dacc48",
+  "public": {
+    "cases": 4,
+    "issued": 4,
+    "pipeline_exceptions": 0,
+    "coverage_accuracy": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "route_accuracy": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "risk_accuracy": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "decision_route_amount_correct": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "route_precision": {
+      "automatic": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "human_review": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "fraud_review": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      }
+    },
+    "automatic_handling": {
+      "count": 2,
+      "denominator": 4,
+      "rate": 0.5
+    },
+    "wrong_automatic_outcomes": {
+      "count": 0,
+      "denominator": 2,
+      "rate": 0.0
+    },
+    "review_rate": {
+      "count": 2,
+      "denominator": 4,
+      "rate": 0.5
+    },
+    "ambiguous_reaching_review": {
+      "count": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "route_matrix_expected_rows_predicted_columns": {
+      "automatic": {
+        "automatic": 2,
+        "human_review": 0,
+        "fraud_review": 0,
+        "pipeline_error": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 1,
+        "fraud_review": 0,
+        "pipeline_error": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 1,
+        "pipeline_error": 0
+      }
+    },
+    "fraud_referral": {
+      "precision": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "recall": {
+        "count": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "f1": {
+        "count": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "false_positives": [],
+      "missed_referrals": []
+    },
+    "fraud_thresholds": [
+      0.7
+    ],
+    "scores_by_known_predicted_risk": {
+      "low": [
+        0,
+        0
+      ],
+      "high": [
+        1.0
+      ]
+    },
+    "unknown_scores_excluded": 1,
+    "issued_with_absent_or_unresolved_citation": {
+      "count": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "unique_citations_per_decision_resolved": {
+      "count": 53,
+      "denominator": 53,
+      "rate": 1.0
+    },
+    "schema_failures": {
+      "count": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "schema_issues": {},
+    "citation_invalid_events": 0,
+    "regenerated_events": 0,
+    "stage_claim_failures_over_exposures": {
+      "arbitration": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "assessment": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "extraction": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "image": {
+        "count": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "intake": {
+        "count": 0,
+        "denominator": 4,
+        "rate": 0.0
+      },
+      "repair_document": {
+        "count": 1,
+        "denominator": 4,
+        "rate": 0.25
+      }
+    },
+    "latency": {
+      "n": 4,
+      "mean_ms": 10.478,
+      "p95_nearest_rank_ms": 14.742
+    },
+    "cases_detail": [
+      {
+        "id": "CLM-SYN-001",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": 1550,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": 1550,
+        "required_clauses_present": true
+      },
+      {
+        "id": "CLM-SYN-002",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "risk": "unknown",
+          "eligible_eur": null,
+          "required_clauses": [
+            "C-03"
+          ]
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "risk": "unknown",
+        "eligible_eur": null,
+        "required_clauses_present": true,
+        "degraded_input": {
+          "events": [
+            {
+              "stage": "repair_document",
+              "state": "extraction_failed",
+              "reason": "Obtain the missing repair estimate."
+            }
+          ],
+          "retained_observation_keys": [
+            "coverage",
+            "declared_amount_eur",
+            "deductible_eur",
+            "description",
+            "effective_from",
+            "effective_to",
+            "incident_date",
+            "incident_type"
+          ],
+          "requested_action": "Request a legible, dated, itemized repair estimate with the repair location and total. Resolve these fields: quote amount eur, quote date, repair zone."
+        }
+      },
+      {
+        "id": "CLM-SYN-003",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "risk": "high",
+          "eligible_eur": null,
+          "required_clauses": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "risk": "high",
+        "eligible_eur": null,
+        "required_clauses_present": true
+      },
+      {
+        "id": "CLM-SYN-004",
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "risk": "low",
+          "eligible_eur": null,
+          "required_clauses": [
+            "C-02"
+          ]
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "risk": "low",
+        "eligible_eur": null,
+        "required_clauses_present": true
+      }
+    ]
+  }
+}

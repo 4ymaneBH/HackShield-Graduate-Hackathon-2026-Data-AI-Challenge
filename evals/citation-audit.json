@@ -1,0 +1,14 @@
+{
+  "sha256": "386286116c0bd5fbef3d4433c917a87d48a6e5dd7de37c37daa8b8d83e0051ac",
+  "reviewer": "Evaluation author (AI-assisted source inspection). No independent human adjuster.",
+  "criterion": "A citation counts as supported if the original field, line or clause contributes evidence to this particular assertion. A cited fact need not prove the entire decision by itself. Count each reference each time an assertion uses it; a clause ID and its observation ID are two references to the same passage.",
+  "assertions_inspected": 15,
+  "distinct_source_locations_inspected": 14,
+  "citation_uses_supported": {"count": 42, "denominator": 44, "rate": 0.954545},
+  "findings": [
+    {"assertions": "Eleven raw fields", "supported": 11, "audited": 11, "basis": "The original JSON field values and all three dated estimate lines match the typed assertions."},
+    {"assertions": "coverage_decision and route", "supported": 20, "audited": 20, "basis": "The declaration describes a collision. The policy includes collision damage and covers the stated incident date. The estimate is dated afterward and describes a compatible panel repair. C-01 supplies the coverage condition. These references support compatibility and rule application; they cannot establish that this damage was truly caused by the incident."},
+    {"assertions": "fraud_risk", "supported": 7, "audited": 9, "basis": "The dates, amounts, locations, incident type and narrative provide inputs for the contradiction checks. The two citations ev-clause-c-03 and C-03 point to the same evidence-requirement passage. This passage does not support a negative contradiction or low-risk finding."},
+    {"assertions": "eligible_amount_eur", "supported": 4, "audited": 4, "basis": "The EUR 285 quote, EUR 720 policy deductible and both references to C-05 support the subtraction. The zero floor is an implementation convention, which the clause does not expressly specify."}
+  ]
+}
