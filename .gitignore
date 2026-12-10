@@ -15,3 +15,6 @@ participants-email-list*.txt
 /STRATEGY.md
 /.dist/
 /submission-private/
+/.venv/
+/snapshot.json
+/results/local-metrics.json

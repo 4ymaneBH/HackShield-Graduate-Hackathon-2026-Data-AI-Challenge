@@ -1,0 +1,206 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "coverage_decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-form-incident-date",
+    "ev-form-description",
+    "ev-form-declared-amount-eur",
+    "ev-document-2-quote-amount-eur",
+    "ev-document-2-quote-date",
+    "ev-document-2-repair-zone",
+    "ev-policy-coverage",
+    "ev-policy-effective-from",
+    "ev-policy-effective-to",
+    "ev-policy-deductible-eur",
+    "ev-photo-1-1",
+    "ev-clause-c-01",
+    "C-01",
+    "ev-clause-c-05",
+    "C-05"
+  ],
+  "confidence": 0.99,
+  "needs_human_review": false,
+  "explanation": "Collision damage is covered under C-01. The incident is within the policy dates and the repair evidence is consistent with the declaration. The EUR 1850 quote less the EUR 300 policy deductible gives an eligible payment of EUR 1550.",
+  "review_action": "Send the settlement calculation to the claimant.",
+  "assertions": [
+    {
+      "kind": "incident_type",
+      "value": "collision",
+      "text": "incident type: collision",
+      "citations": [
+        "ev-form-incident-type"
+      ]
+    },
+    {
+      "kind": "incident_date",
+      "value": "2026-11-17",
+      "text": "incident date: 2026-11-17",
+      "citations": [
+        "ev-form-incident-date"
+      ]
+    },
+    {
+      "kind": "description",
+      "value": "Lateral impact while parking.",
+      "text": "description: Lateral impact while parking.",
+      "citations": [
+        "ev-form-description"
+      ]
+    },
+    {
+      "kind": "declared_amount_eur",
+      "value": 1850,
+      "text": "declared amount eur: 1850",
+      "citations": [
+        "ev-form-declared-amount-eur"
+      ]
+    },
+    {
+      "kind": "quote_amount_eur",
+      "value": 1850,
+      "text": "quote amount eur: 1850",
+      "citations": [
+        "ev-document-2-quote-amount-eur"
+      ]
+    },
+    {
+      "kind": "quote_date",
+      "value": "2026-11-18",
+      "text": "quote date: 2026-11-18",
+      "citations": [
+        "ev-document-2-quote-date"
+      ]
+    },
+    {
+      "kind": "repair_zone",
+      "value": "aile avant gauche et portiere avant gauche",
+      "text": "repair zone: aile avant gauche et portiere avant gauche",
+      "citations": [
+        "ev-document-2-repair-zone"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "value": [
+        "collision_damage",
+        "theft",
+        "glass"
+      ],
+      "text": "coverage: ['collision_damage', 'theft', 'glass']",
+      "citations": [
+        "ev-policy-coverage"
+      ]
+    },
+    {
+      "kind": "effective_from",
+      "value": "2026-01-01",
+      "text": "effective from: 2026-01-01",
+      "citations": [
+        "ev-policy-effective-from"
+      ]
+    },
+    {
+      "kind": "effective_to",
+      "value": "2026-12-31",
+      "text": "effective to: 2026-12-31",
+      "citations": [
+        "ev-policy-effective-to"
+      ]
+    },
+    {
+      "kind": "deductible_eur",
+      "value": 300,
+      "text": "deductible eur: 300",
+      "citations": [
+        "ev-policy-deductible-eur"
+      ]
+    },
+    {
+      "kind": "photo_observation",
+      "value": {
+        "status": "insufficient",
+        "quality": "insufficient",
+        "zone": null,
+        "bbox": null,
+        "reason": "Starter illustration excluded from photographic comparison.",
+        "view": null,
+        "reference_ref": null,
+        "geometry_ref": "claims.json#/0/attachments/0",
+        "method": "registered_panel_difference"
+      },
+      "text": "Starter illustration excluded from photographic comparison.",
+      "citations": [
+        "ev-photo-1-1"
+      ]
+    },
+    {
+      "kind": "coverage_decision",
+      "value": "covered",
+      "text": "Collision damage is covered under C-01. The incident is within the policy dates and the repair evidence is consistent with the declaration.",
+      "citations": [
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-policy-coverage",
+        "ev-form-incident-date",
+        "ev-policy-effective-from",
+        "ev-policy-effective-to",
+        "ev-document-2-repair-zone",
+        "ev-document-2-quote-date",
+        "ev-clause-c-01",
+        "C-01"
+      ]
+    },
+    {
+      "kind": "route",
+      "value": "automatic",
+      "text": "Send the settlement calculation to the claimant.",
+      "citations": [
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-policy-coverage",
+        "ev-form-incident-date",
+        "ev-policy-effective-from",
+        "ev-policy-effective-to",
+        "ev-document-2-repair-zone",
+        "ev-document-2-quote-date",
+        "ev-clause-c-01",
+        "C-01"
+      ]
+    },
+    {
+      "kind": "fraud_risk",
+      "value": {
+        "status": "low",
+        "score": 0
+      },
+      "text": "No scored material contradiction warrants a fraud referral.",
+      "citations": [
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-incident-date",
+        "ev-document-2-quote-date",
+        "ev-form-declared-amount-eur",
+        "ev-document-2-quote-amount-eur",
+        "ev-document-2-repair-zone"
+      ]
+    },
+    {
+      "kind": "eligible_amount_eur",
+      "value": 1550,
+      "text": "The EUR 1850 quote less the EUR 300 policy deductible gives an eligible payment of EUR 1550.",
+      "citations": [
+        "ev-document-2-quote-amount-eur",
+        "ev-policy-deductible-eur",
+        "ev-clause-c-05",
+        "C-05"
+      ]
+    }
+  ]
+}
