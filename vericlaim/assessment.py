@@ -36,6 +36,8 @@ def json_money(value):
 
 
 def source_for(key):
+    if key == "photo_observation":
+        return "image"
     if key in DOCUMENT:
         return "pdf"
     if key in POLICY or key == "clause_id":
@@ -56,7 +58,7 @@ class Facts:
                 raise ValueError(f"Duplicate evidence ID {eid}")
             self.ids[eid] = observation
             attributes = observation.get("attributes", {})
-            for key in attributes.keys() & set((*REQUIRED, "evidence_gap", "clause_id")):
+            for key in attributes.keys() & set((*REQUIRED, "evidence_gap", "clause_id", "photo_observation")):
                 if key != "evidence_gap" and observation["source_type"] != source_for(key):
                     raise ValueError(f"{eid} cannot support {key} from {observation['source_type']}")
                 self.by_key[key].append(observation)
@@ -141,6 +143,29 @@ def zone_conflict(first, second):
     return any(a[i] and not a[j] and b[j] and not b[i] for i, j in ((0, 1), (1, 0), (2, 3), (3, 2)))
 
 
+def matching_panel_photos(facts):
+    """A panel may support a specific repair only when its location matches the quote.
+
+    An intact rear panel cannot contradict a left-front repair. The camera registration
+    and pixel-quality checks belong to the upstream specialist and travel in the snapshot.
+    """
+    tokens = {"avant": "front", "arriere": "rear", "gauche": "left",
+              "droite": "right", "droit": "right", "back": "rear"}
+
+    def location(text):
+        words = (tokens.get(word, word) for word in normalized(text).split())
+        return {word for word in words if word in {"front", "rear", "left", "right"}}
+
+    quote_zone = location(facts.value("repair_zone"))
+    for row in facts.by_key["photo_observation"]:
+        obs = row["attributes"]["photo_observation"]
+        if not isinstance(obs, dict) or obs.get("quality") != "usable" or row["confidence"] < MIN_CONFIDENCE:
+            continue
+        photo_zone = location(obs.get("zone"))
+        if photo_zone and photo_zone == quote_zone:
+            yield row, obs
+
+
 def compare(facts):
     """Use additive triage weights, capped at 1; these are not calibrated probabilities.
 
@@ -178,6 +203,15 @@ def compare(facts):
             add("zone_conflict", facts.value("repair_zone"),
                 f"The declared damage location and the quoted repair location ({facts.value('repair_zone')}) disagree.",
                 ("description", "repair_zone"))
+    if relevant and facts.reliable("repair_zone"):
+        for row, obs in matching_panel_photos(facts):
+            if obs["status"] == "no_visible_change":
+                findings.append({
+                    "kind": "photo_discrepancy", "value": obs["zone"], "weight": 0,
+                    "text": f"The quote lists repairs to {facts.value('repair_zone')}. "
+                            f"The matched {obs['zone']} panel shows no detectable change in the supplied view.",
+                    "citations": [row["evidence_id"], *facts.refs("repair_zone", "description")],
+                })
     return findings
 
 

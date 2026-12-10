@@ -1,0 +1,22 @@
+[
+  {
+    "file": "confirmed.json",
+    "source": "frame-03.jpg#bbox=0.02121,0.15584,0.27273,0.74675",
+    "status": "damage_detected",
+    "changed_fraction": 0.681,
+    "zone": "front-left",
+    "document_route": "automatic",
+    "photo_route": "automatic",
+    "photo_eligible_eur": 1550
+  },
+  {
+    "file": "review.json",
+    "source": "frame-02.jpg#bbox=0.03636,0.11039,0.28788,0.7013",
+    "status": "no_visible_change",
+    "changed_fraction": 0.0,
+    "zone": "front-left",
+    "document_route": "automatic",
+    "photo_route": "human_review",
+    "photo_eligible_eur": null
+  }
+]
