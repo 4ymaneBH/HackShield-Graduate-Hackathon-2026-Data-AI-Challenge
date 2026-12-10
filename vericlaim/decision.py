@@ -114,8 +114,10 @@ def decision_from_facts(store):
     elif mechanical_exclusion(facts):
         risk_refs = ordered(facts.refs("incident_type", "description", "coverage", "repair_zone"), facts.supports("C-02"))
     else:
-        risk_refs = ordered(facts.refs("incident_type", "description", "incident_date", "quote_date", "declared_amount_eur",
-                                      "quote_amount_eur", "repair_zone", "evidence_gap"), facts.supports("C-03"))
+        risk_refs = facts.refs("incident_type", "description", "incident_date", "quote_date",
+                               "declared_amount_eur", "quote_amount_eur", "repair_zone", "evidence_gap")
+        if fraud["risk"] == "unknown" and facts.refs("evidence_gap"):
+            risk_refs = ordered(risk_refs, facts.supports("C-03"))
     risk_text = {"low": "No scored material contradiction warrants a fraud referral.",
                  "unknown": "Insufficient evidence leaves the fraud risk unknown.",
                  "high": "The scored contradictions warrant investigation and do not establish fraud."}[fraud["risk"]]
