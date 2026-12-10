@@ -17,7 +17,7 @@ HackShield Graduate Hackathon 2026 · Data &amp; AI · Team TH3CHNOGEEKS</p>
   <a href="results/VeriClaim-technical-report.pdf">Technical report (PDF)</a>
 </p>
 
-A driver reports a parking collision. The repair estimate is **€1,850**, the policy deductible is **€300**, and the eligible payment is **€1,550**. VeriClaim shows the estimate line and policy clauses behind that number. Change the deductible, or supply a photo that disagrees with the repair, and the reviewer can see why the decision changes. [Inspect the actual decision](results/example-decision.json)
+A driver reports a parking collision. The repair estimate is **€1,850**, the policy deductible is **€300**, and the eligible payment is **€1,550**. VeriClaim shows the estimate line and policy clauses behind that number. Change the deductible to see the payment move, or open the two photo cases to see when a reviewer needs to intervene. [Inspect the actual decision](results/example-decision.json)
 
 ## Run locally
 
@@ -47,7 +47,7 @@ python3.13 -m venv .venv
 
 </details>
 
-Open **http://127.0.0.1:8765** and select **Parking collision**. Choose the PDF estimate and change the deductible to **€500**. The payment recalculates to **€1,350**.
+Open **http://127.0.0.1:8765** and select **Parking collision**. Choose the PDF estimate, change the deductible to **€500**, and click **Recalculate**. The eligible payment drops to **€1,350**.
 
 ## What changes when you add a photo?
 
