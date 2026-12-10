@@ -1,31 +1,97 @@
-﻿# VeriClaim by TH3CHNOGEEKS
+<h1 align="center"><img src="docs/assets/vericlaim-banner.webp" width="100%" alt="VeriClaim"></h1>
 
-VeriClaim produces a coverage decision, fraud-review priority, source citations and a draft letter for a fictional motor-insurance claim. A judge can change a policy deductible, open the cited estimate, or compare two photographs of the same panel and see the resulting referral.
+<p align="center"><strong>Motor insurance decisions you can trace back to the evidence.</strong><br>
+HackShield Graduate Hackathon 2026 · Data &amp; AI · Team TH3CHNOGEEKS</p>
+
+<p align="center">
+  <a href="https://docs.python.org/3.13/"><img src="docs/assets/tech/python.svg" alt="Python 3.13"></a>
+  <a href="https://opencv.org/"><img src="docs/assets/tech/opencv.svg" alt="OpenCV"></a>
+  <a href="https://numpy.org/"><img src="docs/assets/tech/numpy.svg" alt="NumPy"></a>
+  <a href="https://docs.pytest.org/"><img src="docs/assets/tech/pytest.svg" alt="pytest"></a>
+</p>
+
+<p align="center">
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#six-minute-demonstration">Six-minute demo</a> ·
+  <a href="#measurements-and-limits">Results</a> ·
+  <a href="results/VeriClaim-technical-report.pdf">Technical report (PDF)</a>
+</p>
+
+A driver reports a parking collision. The repair estimate is **€1,850**, the policy deductible is **€300**, and the eligible payment is **€1,550**. VeriClaim shows the estimate line and policy clauses behind that number. Change the deductible to see the payment move, or open the two photo cases to see when a reviewer needs to intervene. [Inspect the actual decision](results/example-decision.json)
 
 ## Run locally
 
-Tested with Python 3.13 on Windows. From the repository root, create a virtual environment and install the dependencies. For PowerShell:
+Clone the submission branch. The sample dossiers, PDFs and photographs are included. The prototype runs locally without API keys or a model download.
+
+```sh
+git clone --branch BRANCH_TH3CHNOGEEKS --single-branch https://github.com/4ymaneBH/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git
+cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
+```
+
+**Windows PowerShell** · Tested with Python 3.13.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m vericlaim.demo
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m vericlaim.demo
 ```
 
-Open the local address printed by the server (default `http://127.0.0.1:8765`). The application reads the supplied files and runs entirely on the local machine. The remaining commands assume the virtual environment is active. On macOS or Linux the interpreter is `.venv/bin/python`.
+<details>
+<summary><strong>macOS and Linux commands</strong></summary>
 
-```powershell
-python -m vericlaim run data/synthetic-dataset/claims.json --case CLM-SYN-001
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m vericlaim.demo
+```
+
+</details>
+
+Open **http://127.0.0.1:8765** and select **Parking collision**. Choose the PDF estimate, change the deductible to **€500**, and click **Recalculate**. The eligible payment drops to **€1,350**.
+
+## What changes when you add a photo?
+
+These two dossiers share the same form, policy and PDF estimate. Documents alone send both to automatic settlement. VeriClaim compares each submitted view against the same pre-impact reference, measuring the front-left panel.
+
+| Folded hood | Intact hood profile |
+| --- | --- |
+| ![Submitted photo with the hood buckled above the front-left wheel](data/photo-demo/frame-03.jpg) | ![Submitted photo with the hood level above the front-left wheel](data/photo-demo/frame-02.jpg) |
+| **68.1%** of inspected pixels changed. The claim stays on the automatic route at **€1,550**. | **0.0%** changed. The payment is held for **human review** and the reviewer requests a closer photo. |
+
+Both photographs come from U.S. public-domain NHTSA crash-test footage. A visual discrepancy adds zero fraud weight. [Photo source and inspection geometry](data/photo-demo/README.md) · [Recorded comparison](results/photo-demo.json)
+
+## How a decision is produced
+
+| Stage | What you can inspect |
+| --- | --- |
+| **Read the dossier** | Form and policy fields keep their JSON locations. The PDF reader records the page behind an extracted value. The photo reader records the comparison region and quality. A failed read leaves the other sources available. |
+| **Check the evidence** | The coordinator retrieves applicable contract clauses and checks dates, amounts and locations. For a relevant collision, a reliable pre-incident quote or an amount discrepancy of at least €500 **and** 25% of the quote can reach the 0.70 fraud-referral threshold. |
+| **Make the decision** | The arbiter receives only the validated EvidenceStore. The validator checks citations and recalculates the payout before the system issues a decision and draft letter. The three routes are automatic handling, human review and fraud review. |
+
+[EvidenceStore schema](contracts/evidence-store.schema.json) · [Five-clause synthetic policy](data/synthetic-dataset/contracts/auto-policy-synthetic.md) · [Acceptance tests](tests/acceptance/test_judge_cli.py)
+
+## Six-minute demonstration
+
+| Time | What to show |
+| --- | --- |
+| **0–2 min** | Open **Parking collision**. Trace the PDF total and deductible to the €1,550 payment. Raise the deductible to €500, then open the calculation's citations. |
+| **2–3 min** | Compare **Conflicting estimate** and **Mechanical failure**. In case 003, show the CLI's `fraud_score` and `fraud_signals`. The early quote and conflicting cost trigger a referral. In 004, the mechanical exclusion determines coverage. |
+| **3–5 min** | Switch between **Panel change** and **Panel review**. Open the NHTSA images, point out the inspection region and show which photograph holds the payment. |
+| **5–6 min** | Open **Missing estimate**. Show the surviving form evidence, the missing document and the next action. Close with the reserved-case results and the citation audit below. |
+
+<details>
+<summary><strong>CLI commands and evidence-only replay</strong></summary>
+
+Run these commands with the project environment active, or replace `python` with the virtual environment's interpreter from the quickstart. The CLI emits the decision, letter, evidence, events and timings as JSON.
+
+```sh
+python -m vericlaim run data/synthetic-dataset/claims.json --case CLM-SYN-003
 python -m vericlaim run data/sample-claim/claim.json
-python -m vericlaim run data/photo-demo/review.json
 python -m vericlaim run data/photo-demo/review.json --documents-only
-python -m pytest -q
-python -m evals.run --output results/local-metrics.json
-python -m evals.photo_demo
-python -m evals.photo.run
+python -m vericlaim run data/photo-demo/review.json
 ```
 
-The CLI emits a JSON bundle with the decision, letter, evidence store, events and stage timings. To check the arbitration boundary in PowerShell, save only the snapshot and replay it:
+To replay case 001 in PowerShell, export only the EvidenceStore. The replay command reads that snapshot.
 
 ```powershell
 $bundle = python -m vericlaim run data/synthetic-dataset/claims.json --case CLM-SYN-001 | ConvertFrom-Json
@@ -33,41 +99,45 @@ $bundle.evidence_store | ConvertTo-Json -Depth 30 | Set-Content -Encoding utf8 s
 python -m vericlaim replay snapshot.json
 ```
 
-## Six-minute demonstration
-
-| Time | What to do | What to verify |
-| --- | --- | --- |
-| 0–2 min | Open **Parking collision**, select the PDF estimate and inspect the total and policy deductible. Change the deductible from €300 to €500. | The €1,850 quote yields €1,550 and then €1,350. Replaying reads the exported evidence. |
-| 2–3 min | Compare **Conflicting estimate** and **Mechanical failure**. | The same dated quote undermines the claimed collision in 003. Its bodywork costs have limited relevance to the engine failure in 004. |
-| 3–5 min | Compare **Panel change** and **Panel review**. Open the image evidence. | A matched front-left view supports visible change in one case. The other view shows no measurable change on the quoted panel, so a human must clarify. |
-| 5–6 min | Show **Missing estimate**, the degraded-file acceptance test and the baseline report. | Successful form extraction survives the failure. Review, actual costs and known errors are visible. |
-
-## How a decision is produced
-
-1. Intake validates the standalone form or joins a case-pack entry to its policy. The extractors preserve form and policy JSON pointers and estimate field locations. Text-layer PDFs include the page number.
-2. The photo specialist registers a supplied reference view to a new image and compares a mapped panel. It records the inspected region, pixel-change measure and quality. A missing reference or poor match yields an insufficient observation. The synthetic SVG illustrations are identified as illustrations.
-3. The assessment retrieves sections of the supplied contract relevant to the event, payment, missing evidence or contradictions. Rules implement the five supplied clause wordings. Altered or missing material clauses require review. The scored material conflicts are an estimate preceding a relevant loss, and an amount difference of at least €500 and 25% of the quote. Either reaches the 0.70 fraud-referral threshold. A visual discrepancy requests human clarification.
-4. The arbiter consumes the validated EvidenceStore. Each assertion carries typed supporting observations and the applicable clause IDs. The validator recomputes the payout and checks the cited support. A rejected snapshot or output yields an observable error. Valid outcomes include an automatic decision, ordinary review and fraud review. The draft letter is derived from the validated decision.
-
-[EvidenceStore schema](contracts/evidence-store.schema.json) · [Example decision](results/example-decision.json) · [Synthetic contract](data/synthetic-dataset/contracts/auto-policy-synthetic.md)
+</details>
 
 ## Measurements and limits
 
-The frozen form/document baseline matched the expected decision, route and covered amount on all four public cases and 16/16 reserved synthetic cases. It handled 8/16 automatically, with zero wrong outcomes among those eight. All 220 distinct citations across reserved decisions resolved. A separate audit of one selected case found evidential support for 42/44 individual citation uses. Two uses cited the evidence-requirement clause for a low-risk finding. The final implementation drops that clause from low-risk findings and includes a public regression test for the correction. The reported figures are from the original freeze. The test set covers eight synthetic scenario families and one contract.
+The frozen form-and-document baseline used four official examples and 16 reserved synthetic claims across eight scenario families. All used the same contract.
 
-The photo demo uses a public-domain NHTSA crash-test sequence. Only two observations from this selected event are compared in the public demo. The reference, registration anchor and panel map must be supplied for pixel comparison. Reflections, prior camera movement or occlusion can affect the result. The reader supports labeled, text-layer repair estimates; image-only scans can require review. Fraud scores prioritize investigation. Useful next steps include independent adjuster labeling, broader photo and PDF layouts, and testing actual review workload.
+| Measure | Recorded result |
+| --- | --- |
+| Coverage, route and eligible amount all matched | **4/4** official and **16/16** reserved |
+| Reserved claims handled automatically | **8/16**, with **0/8** wrong automatic outcomes |
+| Reserved fraud referrals | **2/2** identified, zero false referrals |
+| Evidence and citations | **166/166** labeled fields matched. **220/220** distinct citation IDs resolved across the reserved decisions. |
+| Runtime and cost | **21.646 ms** mean, **47.334 ms** p95 per reserved claim, in process. **USD 0** in metered API calls. Hardware, storage and labor were excluded. |
 
-On two observations from a separate 2017 crash test, the frozen photo method matched both expected routes. The document-only run matched one. The two images share a camera and reference. [Separate-event photo evaluation](evals/photo/README.md)
+**Did the citations support the conclusion?** In one AI-assisted source audit, **42/44** citation uses supported their assertion. Two pointed to an evidence-requirement clause for a low-risk finding. The fix has a regression test. The table preserves the original baseline. [Audit ledger](evals/citation-audit.json) · [Full measurements](evals/BASELINE_REPORT.md)
 
-[Evaluation protocol](evals/PROTOCOL.md) · [Measured baseline](evals/BASELINE_REPORT.md) · [Photo comparison](results/photo-demo.json) · [Photo source, license and geometry](data/photo-demo/README.md)
+**How far do the results generalize?** On a separate 2017 crash event, adding photos improved the expected routes from **1/2 to 2/2**. Both views share one vehicle and reference. The reader needs a comparable camera view, scanned estimates may require human review, and the fraud score is an uncalibrated referral priority. Independent adjuster labels and more diverse photos and documents would test those limits. [Photo evaluation](evals/photo/README.md) · [Evaluation protocol](evals/PROTOCOL.md)
+
+Run the tests and reproduce the measurements in the project environment.
+
+```sh
+python -m pytest -q
+python -m evals.run --output results/local-metrics.json
+python -m evals.photo_demo
+python -m evals.photo.run
+```
 
 ## Submission
 
-The official submission branch is `BRANCH_TH3CHNOGEEKS` in the team's fork. The public report contains the architecture, measured results, evidence examples and limitations. A separate organizer edition includes the team roster and contact details. The PDF generator in `tools/build_report.py` uses ReportLab, an optional report-building dependency. [Technical report](results/VeriClaim-technical-report.pdf) · [Brief](BRIEF.md) · [Evaluator guide](EVALUATOR_GUIDE.md) · [Deliverables](SUBMISSION.md)
+Team **TH3CHNOGEEKS** submits from `BRANCH_TH3CHNOGEEKS` in this fork. The public PDF includes the architecture, worked decision, evaluation and limitations. The organizer edition also includes the team contacts. [Technical report](results/VeriClaim-technical-report.pdf) · [Submission checklist](SUBMISSION.md) · [Challenge brief](BRIEF.md) · [Evaluator guide](EVALUATOR_GUIDE.md)
 
-To rebuild the public PDF from the archived results, run these commands in the project environment. The fonts and photographs are bundled in the fork.
+<details>
+<summary><strong>Rebuild the public report</strong></summary>
 
-```powershell
+The report uses the archived results, bundled fonts and photographs. Install its optional build dependency in the project environment.
+
+```sh
 python -m pip install reportlab==5.1.3
 python tools/build_report.py --output results/VeriClaim-technical-report.pdf
 ```
+
+</details>
