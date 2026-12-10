@@ -1,0 +1,18 @@
+[
+  ["VC-H-10","covered","automatic","low",824.15],
+  ["VC-H-11","covered","automatic","low",2881.50],
+  ["VC-H-20","covered","automatic","low",0],
+  ["VC-H-21","covered","automatic","low",0],
+  ["VC-H-30","undetermined","human_review","unknown",null],
+  ["VC-H-31","undetermined","human_review","unknown",null],
+  ["VC-H-40","undetermined","human_review","unknown",null],
+  ["VC-H-41","undetermined","human_review","unknown",null],
+  ["VC-H-50","undetermined","fraud_review","high",null],
+  ["VC-H-51","undetermined","fraud_review","high",null],
+  ["VC-H-60","not_covered","automatic","low",null],
+  ["VC-H-61","not_covered","automatic","low",null],
+  ["VC-H-70","undetermined","human_review","unknown",null],
+  ["VC-H-71","undetermined","human_review","unknown",null],
+  ["VC-H-80","covered","automatic","low",1505],
+  ["VC-H-81","covered","automatic","low",2145]
+]

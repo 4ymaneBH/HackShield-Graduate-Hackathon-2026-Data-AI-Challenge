@@ -1,0 +1,18 @@
+[
+  ["VC-H-10", "2026-03-04", "collision", "Collision against a post during parking.", 902.25, 78.10, "collision_damage", ["2026-03-04", 902.25, "portiere avant gauche"]],
+  ["VC-H-11", "2026-04-06", "collision", "Collision against a wall while turning.", 2881.50, 0, "collision_damage", ["2026-04-08", 2881.50, "aile avant gauche"]],
+  ["VC-H-20", "2026-07-01", "collision", "Left door struck while parked.", 440, 440, "collision_damage", ["2026-07-02", 440, "portiere avant gauche"]],
+  ["VC-H-21", "2026-09-03", "collision", "Collision with a pillar.", 285, 720, "collision_damage", ["2026-09-04", 285, "aile avant gauche"]],
+  ["VC-H-30", "2026-05-02", "collision", "Collision while reversing.", 1225, 150, "collision_damage", null],
+  ["VC-H-31", "2026-07-12", "collision", "Parked car hit by another vehicle.", 3330, 0, "collision_damage", "missing_file"],
+  ["VC-H-40", "2026-08-15", "collision", "Left door struck in traffic.", 1080, 200, "collision_damage", ["2026-08-16", null, "portiere avant gauche"]],
+  ["VC-H-41", "2026-05-11", "collision", "Vehicle collision reported at a roundabout.", 1800, 280, "collision_damage", "illegible"],
+  ["VC-H-50", "2026-08-24", "collision", "Left wing crushed during collision.", 5450, 220, "collision_damage", ["2026-08-08", 925, "aile avant gauche"]],
+  ["VC-H-51", "2026-10-20", "collision", "Another vehicle struck the left door.", 13200, 700, "collision_damage", ["2026-10-03", 2150, "portiere avant gauche"]],
+  ["VC-H-60", "2026-06-15", "mechanical_failure", "Engine failure without a collision.", 7150, 350, "collision_damage", ["2026-05-11", 630, "portiere avant gauche"]],
+  ["VC-H-61", "2026-04-13", "mechanical_failure", "Gearbox failure without a collision.", 5160, 0, "third_party_liability", ["2026-04-14", 740, "aile avant gauche"]],
+  ["VC-H-70", "2026-11-02", "theft", "Vehicle stolen from a locked garage.", 7800, 300, "theft", ["2026-11-03", 7800, "portiere avant gauche"]],
+  ["VC-H-71", "2026-09-11", "glass", "A falling branch cracked the windscreen.", 870, 100, "glass", ["2026-09-12", 870, "pare-brise"]],
+  ["VC-H-80", "2026-01-01", "collision", "Collision with another car on the first day of cover.", 1680, 175, "collision_damage", ["2026-01-02", 1680, "portiere avant gauche"]],
+  ["VC-H-81", "2026-12-31", "collision", "Collision with another car on the final day of cover.", 2560, 415, "collision_damage", ["2027-01-02", 2560, "aile avant gauche"]]
+]
