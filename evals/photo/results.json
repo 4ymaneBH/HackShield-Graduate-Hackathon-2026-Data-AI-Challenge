@@ -1,0 +1,64 @@
+{
+  "events": 1,
+  "assessments": 2,
+  "correct_visual_findings": 2,
+  "visual_abstentions": 0,
+  "correct_routes_document_only": 1,
+  "correct_routes_with_photos": 2,
+  "conflicts": 1,
+  "conflicts_routed_to_review": 1,
+  "records": [
+    {
+      "file": "panel-02.jpg",
+      "expected_status": "no_visible_change",
+      "expected_route": "human_review",
+      "observed": {
+        "status": "no_visible_change",
+        "quality": "usable",
+        "zone": "front-right",
+        "reason": "No material appearance change is visible in the inspected panel.",
+        "bbox": [
+          0.59783,
+          0.26122,
+          0.86957,
+          0.55102
+        ],
+        "changed_fraction": 0.006,
+        "anchor_correlation": 0.993,
+        "view": "right-side",
+        "reference_ref": "panel-01.jpg",
+        "geometry_ref": "claim.json#/attachments/1",
+        "method": "registered_panel_difference"
+      },
+      "source_ref": "panel-02.jpg#bbox=0.59783,0.26122,0.86957,0.55102",
+      "document_route": "automatic",
+      "photo_route": "human_review"
+    },
+    {
+      "file": "panel-03.jpg",
+      "expected_status": "damage_detected",
+      "expected_route": "automatic",
+      "observed": {
+        "status": "damage_detected",
+        "quality": "usable",
+        "zone": "front-right",
+        "reason": "A localized appearance change is consistent with visible damage in the inspected panel.",
+        "bbox": [
+          0.59565,
+          0.24898,
+          0.86739,
+          0.53878
+        ],
+        "changed_fraction": 0.637,
+        "anchor_correlation": 0.833,
+        "view": "right-side",
+        "reference_ref": "panel-01.jpg",
+        "geometry_ref": "claim.json#/attachments/1",
+        "method": "registered_panel_difference"
+      },
+      "source_ref": "panel-03.jpg#bbox=0.59565,0.24898,0.86739,0.53878",
+      "document_route": "automatic",
+      "photo_route": "automatic"
+    }
+  ]
+}
