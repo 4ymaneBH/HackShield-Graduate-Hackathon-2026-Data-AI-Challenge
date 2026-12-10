@@ -1,0 +1,45 @@
+{
+  "claim_id": "CLM-PHOTO-REVIEW",
+  "domain": "auto",
+  "incident": {
+    "date": "2026-11-17",
+    "type": "collision",
+    "description": "Collision with reported damage to the front-left panel.",
+    "estimated_amount_eur": 1850
+  },
+  "policy": {
+    "policy_id": "POL-PHOTO-01",
+    "coverage": [
+      "collision_damage"
+    ],
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "pdf",
+      "path": "estimate.pdf"
+    },
+    {
+      "type": "image",
+      "view": "left-side",
+      "reference_path": "frame-01.jpg",
+      "anchor_bbox": [
+        0.43,
+        0.54,
+        0.54,
+        0.84
+      ],
+      "panel_regions": {
+        "front-left": [
+          0.038,
+          0.11,
+          0.29,
+          0.7
+        ]
+      },
+      "path": "frame-02.jpg"
+    }
+  ]
+}

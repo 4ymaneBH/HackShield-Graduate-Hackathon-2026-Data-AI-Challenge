@@ -49,13 +49,7 @@ def words(value):
     return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in bare if not unicodedata.combining(c))))
 
 
-def _attachment(item, base, allowed, source):
-    if isinstance(item, dict):
-        reference = _string(item.get("path"), "attachment path")
-        kind = _string(item.get("type"), "attachment type").casefold()
-    else:
-        reference = _string(item, "attachment path")
-        kind = Path(reference).suffix.lower().lstrip(".")
+def _local_file(reference, base, allowed):
     windows_path = PureWindowsPath(reference)
     if windows_path.drive or windows_path.root or ":" in reference or "\x00" in reference:
         raise ValueError("Attachment path must be a relative file path")
@@ -63,13 +57,48 @@ def _attachment(item, base, allowed, source):
     path = (base / reference).resolve()
     if not any(path.is_relative_to(root) for root in allowed):
         raise ValueError(f"Attachment path outside the claim data: {reference}")
+    return path, reference
+
+
+def _box(value, name):
+    if (not isinstance(value, list) or len(value) != 4
+            or not all(type(v) in (int, float) and 0 <= v <= 1 for v in value)
+            or value[0] >= value[2] or value[1] >= value[3]):
+        raise ValueError(f"{name} must be normalized [left, top, right, bottom]")
+    return value
+
+
+def _attachment(item, base, allowed, source):
+    if isinstance(item, dict):
+        reference = _string(item.get("path"), "attachment path")
+        kind = _string(item.get("type"), "attachment type").casefold()
+    else:
+        reference = _string(item, "attachment path")
+        kind = Path(reference).suffix.lower().lstrip(".")
+    path, reference = _local_file(reference, base, allowed)
     if kind in {"pdf", "txt", "text", "document", "estimate", "repair_estimate"}:
         kind = "estimate"
     elif kind in {"image", "jpg", "jpeg", "png", "webp", "bmp", "tif", "tiff", "svg"}:
         kind = "image"
     else:
         raise ValueError(f"Unsupported attachment type: {kind}")
-    return {"type": kind, "path": str(path), "ref": reference, "claim_ref": source}
+    attachment = {"type": kind, "path": str(path), "ref": reference, "claim_ref": source}
+    if kind == "image" and isinstance(item, dict):
+        if "reference_path" in item:
+            ref_path, ref_name = _local_file(_string(item["reference_path"], "reference_path"), base, allowed)
+            attachment.update(reference_path=str(ref_path), reference_ref=ref_name)
+        if "view" in item:
+            attachment["view"] = _string(item["view"], "view")
+        if "anchor_bbox" in item:
+            attachment["anchor_bbox"] = _box(item["anchor_bbox"], "anchor_bbox")
+        if "panel_regions" in item:
+            regions = item["panel_regions"]
+            if not isinstance(regions, dict) or len(regions) > 16:
+                raise ValueError("panel_regions must map up to sixteen panel names to boxes")
+            attachment["panel_regions"] = {
+                _string(zone, "zone"): _box(box, "panel region") for zone, box in regions.items()
+            }
+    return attachment
 
 
 def load_claim(path: Path, claim_id=None) -> dict:

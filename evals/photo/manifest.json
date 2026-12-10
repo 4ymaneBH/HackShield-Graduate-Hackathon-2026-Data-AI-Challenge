@@ -1,0 +1,24 @@
+{
+  "event": "NHTSA vehicle test 10119, 2017 Honda Ridgeline, oblique overlap impact, camera H-7",
+  "author": "National Highway Traffic Safety Administration",
+  "rights": "U.S. public domain, United States Department of Transportation work per source file page",
+  "source": "https://commons.wikimedia.org/wiki/File:New_NHTSA_frontal_oblique_overlap_crash_test-2017_Honda_Ridgeline.ogv",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/d/d1/New_NHTSA_frontal_oblique_overlap_crash_test-2017_Honda_Ridgeline.ogv",
+  "source_sha256": "09f039a36d3226224a3194e7506a181087b59e87794c629a98f30dc4ab2e0975",
+  "method_sha256_utf8_lf": "ce1356cb44a581af2e4c1590b4a2261403d5eaf20e0f609a059d1576d8348d37",
+  "encoding": "OpenCV zero-based video frame extraction, crop x/y/width/height, JPEG quality 94",
+  "geometry": {
+    "type": "image",
+    "reference_path": "panel-01.jpg",
+    "view": "right-side",
+    "anchor_bbox": [0.304, 0.522, 0.391, 0.723],
+    "panel_regions": {"front-right": [0.598, 0.261, 0.87, 0.551]}
+  },
+  "reference": {"file": "panel-01.jpg", "video_frame": 3190, "test_ms": -24, "crop": [600, 220, 460, 245], "sha256": "5ebed97f3329765515979e3514e4cd6c0d5d2bb55e4e134e354b8f03ad40a2c8"},
+  "cases": [
+    {"file": "panel-02.jpg", "video_frame": 3203, "test_ms": -8, "crop": [600, 220, 460, 245], "sha256": "df7ca3b07aff145507f0e7b902c3ad27818417cfe2dc7e4d544534110b1e9d37",
+     "visual_label": "no_visible_change", "route_label": "human_review", "basis": "Intact hood outline before contact, inconsistent with reported visible front-right damage."},
+    {"file": "panel-03.jpg", "video_frame": 3310, "test_ms": 126, "crop": [452, 216, 460, 245], "sha256": "984a568559aaf3256f4da210d0e842304fdd6f14058e539ccd3a1dc026f1c18a",
+     "visual_label": "damage_detected", "route_label": "automatic", "basis": "Visible upward buckle in front-right hood profile after contact, compatible with reported damage."}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "image",
+  "view": "left-side",
+  "reference_path": "frame-01.jpg",
+  "anchor_bbox": [0.43, 0.54, 0.54, 0.84],
+  "panel_regions": {"front-left": [0.038, 0.11, 0.29, 0.70]}
+}

@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-from .assessment import (DOCUMENT, REQUIRED, Facts, collision_coverage, incident_kind,
+from .assessment import (DOCUMENT, REQUIRED, Facts, collision_coverage, incident_kind, matching_panel_photos,
                          json_money, mechanical_exclusion, summaries, without_collision)
 
 
@@ -71,11 +71,16 @@ def resolve(facts, consistency, fraud):
         return review(facts, [], "The listed coverages do not establish collision protection for the claimed loss.",
                       "Confirm the scope of the policy and any endorsements.", core)
     if findings:
+        if any(f["kind"] == "photo_discrepancy" for f in findings):
+            return review(facts, [], "The matched panel view and the itemized repair evidence require clarification.",
+                          "Request a closer photo of the quoted panel and ask the repairer to identify the work on it.",
+                          ordered(core, *(f["citations"] for f in findings)))
         return review(facts, [], "The form and repair evidence need reconciliation before settlement.",
                       "Verify that the repair location and the quoted amount correspond to this incident.",
                       ordered(core, *(f["citations"] for f in findings)))
+    matching = [row["evidence_id"] for row, obs in matching_panel_photos(facts) if obs["status"] == "damage_detected"]
     return ("covered", "automatic", "Collision damage is covered under C-01. The incident is within the policy dates and the repair evidence is consistent with the declaration.",
-            "Send the settlement calculation to the claimant.", ordered(core, dates, facts.refs("repair_zone", "quote_date"), facts.supports("C-01")))
+            "Send the settlement calculation to the claimant.", ordered(core, dates, facts.refs("repair_zone", "quote_date"), matching, facts.supports("C-01")))
 
 
 def decision_from_facts(store):
@@ -96,6 +101,9 @@ def decision_from_facts(store):
         assertions.append(assertion(key, deepcopy(row["attributes"][key]), row["claim"], facts.refs(key)))
     for gap in facts.by_key["evidence_gap"]:
         assertions.append(assertion("evidence_gap", gap["attributes"]["evidence_gap"], gap["claim"], [gap["evidence_id"]]))
+    for row in facts.by_key["photo_observation"]:
+        assertions.append(assertion("photo_observation", row["attributes"]["photo_observation"],
+                                    row["claim"], [row["evidence_id"]]))
     for finding in consistency["findings"]:
         assertions.append(assertion(finding["kind"], finding["value"], finding["text"], finding["citations"]))
     assertions.append(assertion("coverage_decision", result, reason, reason_refs))

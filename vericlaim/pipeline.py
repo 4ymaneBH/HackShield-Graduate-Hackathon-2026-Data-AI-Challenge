@@ -37,12 +37,16 @@ def replay(store):
     return {"decision": decision, "letter": render_letter(decision)}
 
 
-def run_claim(path, claim_id=None):
+def run_claim(path, claim_id=None, *, include_photos=True):
     start = perf_counter()
     claim = load_claim(Path(path), claim_id)
     loaded = perf_counter()
     extraction = extract(claim)
     extracted = perf_counter()
+    if include_photos and any(item["type"] == "image" for item in claim["attachments"]):
+        from .photo import enrich_photos
+        extraction = enrich_photos(claim, extraction)
+    inspected = perf_counter()
     try:
         contract = Path(claim["contract_path"]).read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as error:
@@ -59,7 +63,7 @@ def run_claim(path, claim_id=None):
                        "reason": bundle["decision"]["review_action"]})
     return {
         **bundle, "evidence_store": store, "events": events,
-        "timings_ms": {"intake": (loaded-start)*1000, "extraction": (extracted-loaded)*1000,
-                       "assessment": (assessed-extracted)*1000, "arbitration": (finished-assessed)*1000,
-                       "total": (finished-start)*1000},
+        "timings_ms": {"intake": (loaded - start) * 1000, "extraction": (extracted - loaded) * 1000,
+                       "photo": (inspected - extracted) * 1000, "assessment": (assessed - inspected) * 1000,
+                       "arbitration": (finished - assessed) * 1000, "total": (finished - start) * 1000},
     }
