@@ -1,4 +1,4 @@
-"""Build VeriClaim's four-page technical report from the published evaluation artifacts."""
+"""Build VeriClaim's technical report from the published evaluation artifacts."""
 
 import argparse
 import json
@@ -18,7 +18,10 @@ from reportlab.platypus import Paragraph
 ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / "data/photo-demo"
 FORK = "https://github.com/4ymaneBH/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge"
-BRANCH = FORK + "/tree/BRANCH_TH3CHNOGEEKS"
+TEAM_NAME = "TH3CHNOGEEKS"
+BRANCH_NAME = "BRANCH_" + TEAM_NAME
+BRANCH = FORK + "/tree/" + BRANCH_NAME
+PAGE_COUNT = 5
 W, H = A4
 LEFT, RIGHT = 42, W - 42
 INK, GRAY, RULE = "#1c1c1c", "#56565c", "#d2d2d2"
@@ -52,7 +55,7 @@ class Page:
         output.parent.mkdir(parents=True, exist_ok=True)
         self.c = Canvas(str(output), pagesize=A4, pageCompression=1, invariant=1)
         self.c.setTitle("VeriClaim | Motor insurance claims | Technical report")
-        self.c.setAuthor("TH3CHNOGEEKS")
+        self.c.setAuthor(TEAM_NAME)
         self.c.setSubject("HackShield 2026 Data & AI challenge")
         self.c.setViewerPreference("DisplayDocTitle", "true")
 
@@ -103,14 +106,14 @@ class Page:
         for off, width in [(0, 12), (3, 18), (6, 14), (9, 9)]:
             self.line(LEFT, 31 + off, LEFT + width, tint, 1.3)
         ink = WHITE if dark else INK
-        self.text(LEFT + 26, 39, "TH3CHNOGEEKS", MONO, 8, ink)
+        self.text(LEFT + 26, 39, TEAM_NAME, MONO, 8, ink)
         self.text(RIGHT, 39, "HACKSHIELD 2026  /  DATA & AI", MONO, 8, ink, "right")
         self.line(LEFT, 53, RIGHT, "#58585b" if dark else RULE)
 
     def finish(self, section):
         self.line(LEFT, 795, RIGHT)
         self.text(LEFT, 814, "VERICLAIM   /   " + section.upper(), MONO, 8, GRAY)
-        self.text(RIGHT, 814, f"{self.c.getPageNumber():02d} / 04", MONO, 8, GRAY, "right")
+        self.text(RIGHT, 814, f"{self.c.getPageNumber():02d} / {PAGE_COUNT:02d}", MONO, 8, GRAY, "right")
         self.c.showPage()
 
 
@@ -176,23 +179,29 @@ def cover(p, decision, people):
 
     p.text(LEFT, 618, "The review file", SERIF, 24)
     p.copy(LEFT, 633, 267, 704, "VeriClaim reads a claim form, repair estimate and policy. A matched photo can corroborate the repair or trigger review. Each decision includes sources, a fraud referral priority and a draft claimant letter.")
-    for y, n, label, target in [(631, "02", "How the decision is made", "method"),
-                                (661, "03", "What the benchmark found", "results"),
-                                (691, "04", "When a photo changes the route", "photos")]:
+    for i, (label, target) in enumerate([("How the decision is made", "method"),
+                                         ("What the benchmark found", "results"),
+                                         ("When a photo changes the route", "photos"),
+                                         ("Implementation and official cases", "implementation")], 2):
+        y = 628 + (i - 2) * 21
         left = 332
-        p.line(left, y - 15, RIGHT)
-        p.text(left, y, n, MONO, 8, VIOLET)
+        p.line(left, y - 12, RIGHT)
+        p.text(left, y, f"{i:02d}", MONO, 8, VIOLET)
         p.text(left + 24, y, label, MEDIUM, 10)
         p.c.linkRect("", target, (left, H-y-4, RIGHT, H-y+13), thickness=0)
     p.line(LEFT, 720, RIGHT)
-    p.text(LEFT, 741, "PROJECT TEAM", MONO, 8, GRAY)
     if people:
+        columns = (LEFT, 174, 340)
+        for x, label in zip(columns, ("REGISTERED TEAM", "GROUP MEMBER", "EMAIL")):
+            p.text(x, 738, label, MONO, 8, GRAY)
         for i, person in enumerate(people):
-            x = LEFT + i * 258
-            p.text(x, 761, person["name"], MEDIUM, 12)
-            p.text(x, 778, person["email"], BODY, 10, GRAY)
+            y = 756 + i * 20
+            p.line(LEFT, y - 12, RIGHT)
+            for x, value in zip(columns, (TEAM_NAME, person["name"], person["email"])):
+                p.text(x, y, value, BODY, 10.5)
     else:
-        p.text(LEFT, 764, "TH3CHNOGEEKS", MEDIUM, 13)
+        p.text(LEFT, 741, "PROJECT TEAM", MONO, 8, GRAY)
+        p.text(LEFT, 764, TEAM_NAME, MEDIUM, 13)
         p.url(332, 764, "Open the team submission branch", BRANCH)
     p.finish("Technical report")
 
@@ -324,14 +333,75 @@ def photos(p, data, separate):
     p.finish("Photographic evidence")
 
 
+def implementation(p, metrics):
+    p.start("implementation", "Implementation and official cases")
+    p.mixed(LEFT, 132, "What we ", "built", 39)
+    p.copy(LEFT, 153, RIGHT-LEFT, 191,
+           "The service runs locally. Decisions use deterministic policy and fraud rules. "
+           "The photo specialist uses classical computer vision.", 12.5, 17.5)
+
+    stack = [
+        ("Document and form extraction",
+         "Python 3.13 reads claim and policy JSON. pypdf reads PDF text layers, and regular expressions "
+         "extract the quote date, total and repair zone."),
+        ("Matching photographs",
+         "Pillow loads images. OpenCV aligns photographs using a stable anchor. NumPy and OpenCV measure "
+         "connected changes within the selected panel."),
+        ("Policy and audit trail",
+         "Typed facts select clauses in the synthetic contract. jsonschema validates the EvidenceStore. "
+         "Coverage rules and a 0.70 fraud referral threshold drive routing.")
+    ]
+    for i, (label, description) in enumerate(stack):
+        y = 206 + i * 53
+        p.line(LEFT, y, RIGHT)
+        p.text(LEFT, y + 22, label, MEDIUM, 10.5)
+        p.copy(227, y + 8, RIGHT-227, y + 51, description, 10.2, 13)
+
+    p.text(LEFT, 397, "Changes to the starter project", SERIF, 23)
+    p.copy(LEFT, 409, RIGHT-LEFT, 471,
+           "We added the claim pipeline, CLI, browser reviewer, evidence-only replay, output validation and "
+           "draft letters. The supplied synthetic claims, policy and EvidenceStore contract anchor the tests. "
+           "We added a text-layer PDF fixture, sixteen reserved cases, and public-domain NHTSA crash-test "
+           "frames for the photo demo and separate photo evaluation.", 10.7, 14)
+
+    p.text(LEFT, 502, "Official synthetic cases", SERIF, 23)
+    columns = (LEFT, 151, 264, 365, 430)
+    p.rect(LEFT, 515, RIGHT-LEFT, 22, PAPER)
+    for x, label in zip(columns, ("CLAIM", "COVERAGE", "ROUTE", "RISK", "PAYMENT")):
+        p.text(x + 7, 530, label, MONO, 8, GRAY)
+    for i, case in enumerate(metrics["public"]["cases_detail"]):
+        y = 554 + i * 23
+        amount = case["eligible_eur"]
+        payment = euros(amount) if amount is not None else {"undetermined": "Pending", "not_covered": "Ineligible"}[case["coverage"]]
+        values = (case["id"], case["coverage"].replace("_", " ").capitalize(),
+                  case["route"].replace("_", " ").capitalize(), case["risk"].capitalize(),
+                  payment)
+        for x, value in zip(columns, values):
+            p.text(x + 7, y, value, BODY, 10.5)
+        p.line(LEFT, y + 7, RIGHT)
+
+    p.copy(LEFT, 651, RIGHT-LEFT, 699,
+           "The four runs matched the expected coverage, route, risk and payment. In a separate perturbation, "
+           "an unreadable estimate preserved the available form evidence and triggered human review.", 10.7, 14)
+    p.copy(LEFT, 704, RIGHT-LEFT, 750,
+           "In the reserved set, fraud referral precision, recall and F1 were 1.00 with two labeled referrals. "
+           "There were zero false referrals and zero missed referrals. This sample is too small to estimate "
+           "performance on real claims.", 10.7, 14)
+    p.url(LEFT, 773, "Evaluation protocol and case-level results",
+          f"{FORK}/blob/{BRANCH_NAME}/evals/BASELINE_REPORT.md")
+    p.finish("Implementation & official cases")
+
+
 def build(output, roster=None):
     register_fonts()
     people = load(roster) if roster else []
+    metrics = load(ROOT / "results/baseline-metrics.json")
     p = Page(output)
     cover(p, load(ROOT / "results/example-decision.json"), people)
     method(p)
-    benchmark(p, load(ROOT / "results/baseline-metrics.json"), load(ROOT / "evals/citation-audit.json"))
+    benchmark(p, metrics, load(ROOT / "evals/citation-audit.json"))
     photos(p, load(ROOT / "results/photo-demo.json"), load(ROOT / "evals/photo/results.json"))
+    implementation(p, metrics)
     p.c.save()
 
 
